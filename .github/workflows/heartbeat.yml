@@ -1,3 +1,4 @@
+
 name: Heartbeat Workflow
 
 on: [push]
@@ -5,10 +6,11 @@ on: [push]
 jobs:
   verify-integrity:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
       - name: Checkout Repository Code
         uses: actions/checkout@v4
 
       - name: Log Status
         run: echo "Pipeline Integrity Verified - Monitoring Active"
-# Trigger a fresh workflow run
