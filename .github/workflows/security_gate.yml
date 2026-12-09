@@ -1,0 +1,23 @@
+
+name: Security Gate
+
+on: [push]
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
+
+      - name: Check for Forbidden Files
+        run: |
+          if [ -f passwords.txt ]; then
+            echo "SECURITY ALERT: Forbidden file passwords.txt detected!"
+            exit 1
+          else
+            echo "Security check passed. No forbidden files found."
+            exit 0
+          fi
